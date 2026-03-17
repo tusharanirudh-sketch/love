@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: black;
+    color: white;
+    text-align: center;
+}
+
+/* CENTER */
+.center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 18px;
+    margin: 10px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+#yes { background: green; }
+#no { background: red; position: absolute; }
+
+input {
+    padding: 10px;
+    font-size: 18px;
+    border-radius: 8px;
+    border: none;
+    text-align: center;
+}
+
+/* PAGES */
+#page2, #page3 {
+    display: none;
+}
+
+/* MESSAGE */
+#message {
+    font-size: 30px;
+    color: red;
+    font-weight: bold;
+}
+
+/* HEARTS */
+.heart {
+    position: fixed;
+    font-size: 20px;
+    animation: float 3s linear infinite;
+}
+
+@keyframes float {
+    from { transform: translateY(0); }
+    to { transform: translateY(-600px); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div id="page1" class="center">
+    <h1>Do you love Anirudh Gupta? ❤️</h1>
+    <button id="yes">YES</button>
+    <button id="no">NO</button>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="center">
+    <h2>I AM BABY + YOU ARE BABY = ?</h2>
+    <input type="text" id="answer" placeholder="Type your answer 💖"><br><br>
+    <button onclick="checkAnswer()">Submit</button>
+</div>
+
+<!-- PAGE 3 -->
+<div id="page3" class="center">
+    <div id="message">
+        🎆 YUHOOOO BABY BOOO 🎆<br><br>
+        ILOVEYOUSOOOMUCHJAAANUBABY ❤️❤️❤️
+    </div>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+
+// NO BUTTON ESCAPE 😆
+noBtn.onmouseover = () => {
+    noBtn.style.top = Math.random()*300 + "px";
+    noBtn.style.left = Math.random()*300 + "px";
+};
+
+// YES CLICK → PAGE 2
+document.getElementById("yes").onclick = () => {
+    document.getElementById("page1").style.display = "none";
+    document.getElementById("page2").style.display = "block";
+};
+
+// CHECK ANSWER
+function checkAnswer() {
+    let ans = document.getElementById("answer").value.toLowerCase().trim();
+
+    // correct answers (you can add more 😏)
+    if (ans === "baby square" || ans === "babysquare") {
+        document.getElementById("page2").style.display = "none";
+        document.getElementById("page3").style.display = "block";
+        showLove();
+    } else {
+        alert("Think again baby 😏");
+    }
+}
+
+// FINAL EFFECT ❤️🎆
+function showLove() {
+
+    // hearts
+    setInterval(() => {
+        let h = document.createElement("div");
+        h.className = "heart";
+        h.innerHTML = "❤️";
+        h.style.left = Math.random()*window.innerWidth + "px";
+        document.body.appendChild(h);
+        setTimeout(()=>h.remove(),3000);
+    },200);
+
+    // fireworks
+    setInterval(() => {
+        let f = document.createElement("div");
+        f.className = "heart";
+        f.innerHTML = "🎆";
+        f.style.left = Math.random()*window.innerWidth + "px";
+        document.body.appendChild(f);
+        setTimeout(()=>f.remove(),3000);
+    },300);
+}
+</script>
+
+</body>
+</html>
